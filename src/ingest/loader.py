@@ -3,7 +3,10 @@ from __future__ import annotations
 
 from pathlib import Path
 
-VIDEO_EXTS = {".mp4", ".mkv", ".mov", ".avi", ".webm", ".flv", ".ts", ".m4v"}
+VIDEO_EXTS = {
+    ".mp4", ".mkv", ".mov", ".avi", ".webm", ".flv", ".ts", ".m4v",
+    ".wmv", ".mpeg", ".mpg", ".3gp",
+}
 
 
 def is_video(path: str | Path) -> bool:

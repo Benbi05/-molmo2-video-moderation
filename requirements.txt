@@ -1,5 +1,6 @@
 # 核心推理（懒加载，仅在真正调用 Molmo2 时才需要）
-torch>=2.1
+# torch>=2.6：transformers 4.57 的 Molmo2 路径（create_causal_mask 合并 token_type_ids mask）要求
+torch>=2.6
 transformers>=4.57
 accelerate
 bitsandbytes
@@ -18,3 +19,4 @@ imageio-ffmpeg
 
 # 配置与工具
 PyYAML
+openpyxl          # 审核结果导出 Excel 表格（.xlsx）

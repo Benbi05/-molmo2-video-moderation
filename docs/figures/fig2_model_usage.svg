@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1030" viewBox="0 0 1500 1030">
+<title>图 2 模型运用</title>
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+</defs>
+<rect x="0" y="0" width="1500" height="1030" fill="#ffffff"/>
+<text x="40" y="46" font-size="26" font-weight="bold" fill="#0f172a" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">图 2  Molmo2 模型的运用 — 从 8 帧画面到审核判定的推理链路</text>
+<text x="40" y="72" font-size="13" font-weight="normal" fill="#64748b" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">每窗口 8 帧 → 提示词 + 图像 messages → AutoProcessor → Molmo2-4B（视觉塔 fp16 + 语言模型 INT4）→ 生成 JSON → 解析规整 → 融合与策略</text>
+<rect x="40" y="94" width="330" height="94" rx="10" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="1.6"/>
+<text x="56" y="118" font-size="13.5" font-weight="bold" fill="#075985" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">① 窗口帧（8 张 JPG）</text>
+<text x="56" y="140" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">sample_frames()：均匀抽帧，时间顺序</text>
+<text x="56" y="159" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">长边 ≤ 640 px · frame_001..008.jpg</text>
+<text x="56" y="177" font-size="11" font-weight="normal" fill="#64748b" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">实测横屏帧：640×360</text>
+<text x="392" y="150" font-size="24" font-weight="bold" fill="#64748b" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif">+</text>
+<rect x="420" y="94" width="560" height="94" rx="10" fill="#ede9fe" stroke="#c4b5fd" stroke-width="1.6"/>
+<text x="436" y="118" font-size="13.5" font-weight="bold" fill="#5b21b6" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">审核提示词  build_vision_prompt(taxonomy)</text>
+<text x="436" y="140" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">• 8 类 taxonomy（id / 中文名 / 描述 / 严重度）</text>
+<text x="436" y="159" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">• 严重度锚点：拳击·格斗对抗 / 比赛 = medium；血腥·重伤 = high</text>
+<text x="436" y="178" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">• evidence 最多 2 条、禁止逐帧重复（防止 512 token 截断）</text>
+<text x="1002" y="150" font-size="24" font-weight="bold" fill="#64748b" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif">+</text>
+<rect x="1030" y="94" width="430" height="94" rx="10" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1.6"/>
+<text x="1046" y="118" font-size="13.5" font-weight="bold" fill="#3730a3" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">messages（chat 格式）</text>
+<text x="1046" y="139" font-size="11" font-weight="normal" fill="#334155" text-anchor="start" font-family="Consolas, Microsoft YaHei, monospace">[{"role":"user","content":[</text>
+<text x="1046" y="157" font-size="11" font-weight="normal" fill="#334155" text-anchor="start" font-family="Consolas, Microsoft YaHei, monospace">  {"type":"text","text": &lt;提示词&gt;},</text>
+<text x="1046" y="175" font-size="11" font-weight="normal" fill="#334155" text-anchor="start" font-family="Consolas, Microsoft YaHei, monospace">  {"type":"image","image": &lt;路径&gt;} × 8 ]}]</text>
+<line x1="750" y1="190" x2="750" y2="218" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="40" y="222" width="1420" height="120" rx="12" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="1.6"/>
+<text x="58" y="248" font-size="13" font-weight="bold" fill="#075985" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">② AutoProcessor（Molmo2Processor, trust_remote_code=True）· apply_chat_template(tokenize=True, return_dict=True, padding=True)</text>
+<rect x="56" y="262" width="440" height="66" rx="8" fill="#ffffff" stroke="#bae6fd" stroke-width="1.5"/>
+<text x="70" y="282" font-size="12" font-weight="bold" fill="#0c4a6e" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">Chat Template（chat_template.jinja）</text>
+<text x="70" y="301" font-size="11" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">Image 1&lt;|image|&gt;…Image 8&lt;|image|&gt; 占位 + 问题文本 + assistant 提示</text>
+<text x="70" y="319" font-size="11" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">→ input_ids / attention_mask，实测 8 帧 = 4737 tokens</text>
+<rect x="512" y="262" width="490" height="66" rx="8" fill="#ffffff" stroke="#bae6fd" stroke-width="1.5"/>
+<text x="526" y="282" font-size="12" font-weight="bold" fill="#0c4a6e" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">Molmo2ImageProcessor</text>
+<text x="526" y="301" font-size="11" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">每帧切 crop：378×378 · patch 14 · pooling 2×2 · max_crops 8</text>
+<text x="526" y="319" font-size="11" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">实测 8 帧横屏 → 24 crops；pixel_values 形状 (24, 729, 588)</text>
+<rect x="1018" y="262" width="426" height="66" rx="8" fill="#ffffff" stroke="#bae6fd" stroke-width="1.5"/>
+<text x="1032" y="282" font-size="12" font-weight="bold" fill="#0c4a6e" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">随附多模态张量</text>
+<text x="1032" y="301" font-size="11" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">image_token_pooling · image_grids · image_num_crops</text>
+<text x="1032" y="319" font-size="11" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">token_type_ids（=1 为图像块，块内双向注意力）</text>
+<line x1="750" y1="344" x2="750" y2="372" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="40" y="376" width="1420" height="330" rx="14" fill="#faf5ff" stroke="#c4b5fd" stroke-width="1.6"/>
+<text x="60" y="404" font-size="14.5" font-weight="bold" fill="#5b21b6" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">③ Molmo2ForConditionalGeneration（allenai/Molmo2-4B · 4.85B 参数 · 原始权重 fp32 19.4GB）</text>
+<text x="1444" y="404" font-size="11.5" font-weight="normal" fill="#64748b" text-anchor="end" font-family="Microsoft YaHei, Segoe UI, sans-serif">trust_remote_code 加载</text>
+<rect x="64" y="422" width="470" height="268" rx="10" fill="#ffffff" stroke="#a78bfa" stroke-width="1.5"/>
+<text x="80" y="448" font-size="13.5" font-weight="bold" fill="#5b21b6" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">视觉塔 SigLIP2 ViT（保持 fp16，不量化）</text>
+<text x="80" y="472" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">• 27 层 Transformer · hidden 1152 · 16 头 · patch 14</text>
+<text x="80" y="493" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">• patch_embedding → 位置编码 → 27 × ViT Block（SDPA）</text>
+<text x="80" y="514" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">• 多层特征：取第 27 层与第 18 层（vit_layers=[-3,-9]）</text>
+<text x="80" y="535" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">• Adapter：2D pooling attention + ImageProjectorMLP</text>
+<text x="80" y="556" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">• 映射到文本维度 2560 → 视觉 token 序列</text>
+<text x="80" y="577" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">• 实测 8 帧 ≈ 24 crops × 729 patches 进入 ViT</text>
+<rect x="80" y="598" width="438" height="80" rx="8" fill="#fef2f2" stroke="#fecaca" stroke-width="1.5"/>
+<text x="94" y="620" font-size="12" font-weight="bold" fill="#b91c1c" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">为什么不量化视觉塔？</text>
+<text x="94" y="640" font-size="11" font-weight="normal" fill="#7f1d1d" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">Molmo2 用 patch_embedding.weight.dtype 推断激活 dtype；</text>
+<text x="94" y="658" font-size="11" font-weight="normal" fill="#7f1d1d" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">4bit 后该权重是 uint8 → 图像被强转 uint8 → LayerNorm 报错</text>
+<line x1="536" y1="545" x2="568" y2="545" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="572" y="470" width="254" height="150" rx="10" fill="#f5f3ff" stroke="#a78bfa" stroke-width="1.5"/>
+<text x="588" y="496" font-size="13" font-weight="bold" fill="#5b21b6" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">多模态嵌入融合</text>
+<text x="588" y="518" font-size="11" font-weight="normal" fill="#334155" text-anchor="start" font-family="Consolas, Microsoft YaHei, monospace">build_input_embeddings()</text>
+<text x="588" y="537" font-size="11" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">· 文本 token → wte 词嵌入</text>
+<text x="588" y="556" font-size="11" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">· image_patch_id 位置 += 视觉特征</text>
+<text x="588" y="575" font-size="11" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">· token_type_ids 控制图像块</text>
+<text x="588" y="594" font-size="11" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">  双向注意力（causal mask + or）</text>
+<line x1="828" y1="545" x2="862" y2="545" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="866" y="422" width="570" height="268" rx="10" fill="#ffffff" stroke="#a78bfa" stroke-width="1.5"/>
+<text x="882" y="448" font-size="13.5" font-weight="bold" fill="#5b21b6" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">语言模型 Qwen3-4B 解码器（INT4 量化）</text>
+<text x="882" y="472" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">• 36 层 · hidden 2560 · 32 头 / 8 KV 头（GQA）· 词表 151936</text>
+<text x="882" y="493" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">• bitsandbytes：4bit FP4 + double quant，计算精度 fp16</text>
+<text x="882" y="514" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">• llm_int8_skip_modules=["vision_backbone"]：只量化语言层</text>
+<text x="882" y="535" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">• 8GB 显存（RTX 4060 Laptop）可跑；加载 ≈ 40s</text>
+<text x="882" y="556" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">• generate(max_new_tokens=512, do_sample=False) 贪心解码</text>
+<text x="882" y="577" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">• decode 生成 token → 原始 JSON 文本</text>
+<rect x="882" y="598" width="538" height="80" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="896" y="619" font-size="11.5" font-weight="bold" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">实测生成示例（boxing_mitchells_plain.webm，violence 片段）</text>
+<text x="896" y="639" font-size="11" font-weight="normal" fill="#475569" text-anchor="start" font-family="Consolas, Microsoft YaHei, monospace">{"id":"violence","severity":"high","confidence":0.95,</text>
+<text x="896" y="655" font-size="11" font-weight="normal" fill="#475569" text-anchor="start" font-family="Consolas, Microsoft YaHei, monospace"> "evidence":[{"t":0.0,"desc":"拳击比赛进行中"},</text>
+<text x="896" y="671" font-size="11" font-weight="normal" fill="#475569" text-anchor="start" font-family="Consolas, Microsoft YaHei, monospace">             {"t":0.5,"desc":"两名选手对打"}]}  …</text>
+<line x1="750" y1="706" x2="750" y2="736" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="40" y="740" width="320" height="136" rx="10" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="1.5"/>
+<text x="56" y="766" font-size="13" font-weight="bold" fill="#0369a1" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">④ parse_model_json()</text>
+<text x="56" y="790" font-size="11" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">• 去掉 ```json 围栏，截取首个 { 到末个 }</text>
+<text x="56" y="810" font-size="11" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">• json.loads 失败 → 返回 {}（不崩溃）</text>
+<text x="56" y="830" font-size="11" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">• 结果为空 → 回退全 none（保守放行）</text>
+<rect x="400" y="740" width="360" height="136" rx="10" fill="#ede9fe" stroke="#c4b5fd" stroke-width="1.5"/>
+<text x="416" y="766" font-size="13" font-weight="bold" fill="#5b21b6" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">⑤ VisionDetector._normalize()</text>
+<text x="416" y="790" font-size="11" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">• severity 校验到合法档位，非法 → none</text>
+<text x="416" y="810" font-size="11" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">• confidence 截断到 0~1</text>
+<text x="416" y="830" font-size="11" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">• evidence 时间 = 窗口起点 + t；补齐遗漏类别</text>
+<rect x="800" y="740" width="330" height="136" rx="10" fill="#dcfce7" stroke="#86efac" stroke-width="1.5"/>
+<text x="816" y="766" font-size="13" font-weight="bold" fill="#166534" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">⑥ fuse() + decide()</text>
+<text x="816" y="790" font-size="11" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">• 与语音 / 字幕文本判定合并</text>
+<text x="816" y="810" font-size="11" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">• 同类别取最大严重度、最大置信度</text>
+<text x="816" y="830" font-size="11" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">• 按 taxonomy 规则 → pass / review / block</text>
+<rect x="1170" y="740" width="290" height="136" rx="10" fill="#e0e7ff" stroke="#a5b4fc" stroke-width="1.5"/>
+<text x="1186" y="766" font-size="13" font-weight="bold" fill="#3730a3" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">⑦ 报告输出</text>
+<text x="1186" y="790" font-size="11" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">• render_human()：终端摘要</text>
+<text x="1186" y="810" font-size="11" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">• save_report()：output/*.json</text>
+<text x="1186" y="830" font-size="11" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">• 审核结论 + 证据时间戳 + 敏感词</text>
+<line x1="362" y1="808" x2="396" y2="808" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr)"/>
+<line x1="762" y1="808" x2="796" y2="808" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr)"/>
+<line x1="1132" y1="808" x2="1166" y2="808" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="40" y="904" width="1420" height="84" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="6,4"/>
+<text x="58" y="930" font-size="12.5" font-weight="bold" fill="#475569" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">兜底与容错（真机 / 无 GPU 都能跑通）</text>
+<rect x="58" y="940" width="430" height="32" rx="16" fill="#fef2f2" stroke="#fecaca" stroke-width="1.2"/>
+<text x="273.0" y="961" font-size="11.5" font-weight="normal" fill="#b91c1c" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif">无 CUDA / 加载失败 → StubVisionModel（演示占位）</text>
+<rect x="504" y="940" width="400" height="32" rx="16" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/>
+<text x="704.0" y="961" font-size="11.5" font-weight="normal" fill="#92400e" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif">推理 OOM → 清缓存 + 隔帧重试（8 → 4 帧）</text>
+<rect x="920" y="940" width="522" height="32" rx="16" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>
+<text x="1181.0" y="961" font-size="11.5" font-weight="normal" fill="#166534" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif">解析失败 → 全 none；ASR 失败 → 跳过，主流程不中断</text>
+</svg>

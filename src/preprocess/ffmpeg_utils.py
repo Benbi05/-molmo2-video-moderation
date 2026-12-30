@@ -45,7 +45,11 @@ def get_ffprobe_exe() -> str:
 
 def run_ffmpeg(args: list[str], check: bool = True) -> subprocess.CompletedProcess:
     cmd = [get_ffmpeg_exe(), "-hide_banner", "-loglevel", "error", *args]
-    return subprocess.run(cmd, check=check, capture_output=True, text=True)
+    # 显式 utf-8：Windows 默认 gbk 解码含中文路径的 ffmpeg 输出会失败
+    return subprocess.run(
+        cmd, check=check, capture_output=True, text=True,
+        encoding="utf-8", errors="replace",
+    )
 
 
 def get_duration(video_path: str | Path) -> float:
@@ -62,6 +66,7 @@ def get_duration(video_path: str | Path) -> float:
                     video_path,
                 ],
                 check=True, capture_output=True, text=True,
+                encoding="utf-8", errors="replace",
             ).stdout.strip()
             return float(out)
         except Exception:
@@ -70,7 +75,7 @@ def get_duration(video_path: str | Path) -> float:
     try:
         p = subprocess.run(
             [get_ffmpeg_exe(), "-hide_banner", "-i", video_path],
-            capture_output=True, text=True,
+            capture_output=True, text=True, encoding="utf-8", errors="replace",
         )
         for line in p.stderr.splitlines():
             if "Duration:" in line:

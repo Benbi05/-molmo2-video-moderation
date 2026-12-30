@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="760" viewBox="0 0 1500 760">
+<title>审核类别体系与处置策略</title>
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+</defs>
+<rect x="0" y="0" width="1500" height="760" fill="#ffffff"/>
+<text x="40" y="46" font-size="24" font-weight="bold" fill="#0f172a" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">审核类别体系与处置策略（configs/taxonomy.yaml · 8 类）</text>
+<text x="40" y="72" font-size="12" font-weight="normal" fill="#64748b" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">严重度：graded = none / low / medium / high；binary = none / hit；动作优先级 block（拦截）&gt; review（复核）&gt; pass（通过）</text>
+<rect x="40" y="96" width="1420" height="40" rx="4" fill="#1F4E79" stroke="#1F4E79" stroke-width="0"/>
+<text x="52" y="122" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">类别 ID</text>
+<text x="192" y="122" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">中文名</text>
+<text x="322" y="122" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">类型</text>
+<text x="422" y="122" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">典型画面线索（写入提示词）</text>
+<text x="942" y="122" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">触发规则（taxonomy policy）</text>
+<text x="1262" y="122" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">说明</text>
+<rect x="40" y="136" width="1420" height="62" rx="0" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<text x="52" y="172" font-size="11.5" font-weight="bold" fill="#0f172a" text-anchor="start" font-family="Consolas, Microsoft YaHei, monospace">violence</text>
+<text x="192" y="172" font-size="12.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">暴力</text>
+<rect x="322" y="153" width="74" height="26" rx="13" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="1"/>
+<text x="359" y="171" font-size="11" font-weight="bold" fill="#075985" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif">graded</text>
+<text x="422" y="172" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">拳击/格斗对抗、打人、持械威胁、流血受伤</text>
+<text x="942" y="172" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">≥ high → 拦截；≥ medium → 复核</text>
+<rect x="40" y="198" width="1420" height="62" rx="0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+<text x="52" y="234" font-size="11.5" font-weight="bold" fill="#0f172a" text-anchor="start" font-family="Consolas, Microsoft YaHei, monospace">hate_speech</text>
+<text x="192" y="234" font-size="12.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">仇恨言论</text>
+<rect x="322" y="215" width="74" height="26" rx="13" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="1"/>
+<text x="359" y="233" font-size="11" font-weight="bold" fill="#075985" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif">graded</text>
+<text x="422" y="234" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">仇恨标语、侮辱性文字、歧视煽动</text>
+<text x="942" y="234" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">≥ low → 拦截</text>
+<rect x="1262" y="215" width="104" height="26" rx="13" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="1314" y="233" font-size="10.5" font-weight="bold" fill="#475569" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif">视觉 + 敏感词</text>
+<rect x="40" y="260" width="1420" height="62" rx="0" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<text x="52" y="296" font-size="11.5" font-weight="bold" fill="#0f172a" text-anchor="start" font-family="Consolas, Microsoft YaHei, monospace">sexual</text>
+<text x="192" y="296" font-size="12.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">色情/淫秽</text>
+<rect x="322" y="277" width="74" height="26" rx="13" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="1"/>
+<text x="359" y="295" font-size="11" font-weight="bold" fill="#075985" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif">graded</text>
+<text x="422" y="296" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">隐私部位露出、性行为/隐性性行为、性暗示动作</text>
+<text x="942" y="296" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">≥ medium → 拦截；low → 复核</text>
+<rect x="1262" y="277" width="104" height="26" rx="13" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="1314" y="295" font-size="10.5" font-weight="bold" fill="#475569" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif">泳装/健身/海滩不算</text>
+<rect x="40" y="322" width="1420" height="62" rx="0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+<text x="52" y="358" font-size="11.5" font-weight="bold" fill="#0f172a" text-anchor="start" font-family="Consolas, Microsoft YaHei, monospace">terrorism</text>
+<text x="192" y="358" font-size="12.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">恐怖/极端</text>
+<rect x="322" y="339" width="74" height="26" rx="13" fill="#fef3c7" stroke="#fcd34d" stroke-width="1"/>
+<text x="359" y="357" font-size="11" font-weight="bold" fill="#92400e" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif">binary</text>
+<text x="422" y="358" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">爆炸、恐怖组织旗帜/标志、极端宣传</text>
+<text x="942" y="358" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">hit → 拦截</text>
+<rect x="40" y="384" width="1420" height="62" rx="0" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<text x="52" y="420" font-size="11.5" font-weight="bold" fill="#0f172a" text-anchor="start" font-family="Consolas, Microsoft YaHei, monospace">self_harm</text>
+<text x="192" y="420" font-size="12.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">自残/自杀</text>
+<rect x="322" y="401" width="74" height="26" rx="13" fill="#fef3c7" stroke="#fcd34d" stroke-width="1"/>
+<text x="359" y="419" font-size="11" font-weight="bold" fill="#92400e" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif">binary</text>
+<text x="422" y="420" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">上吊/自缢（套颈、踩凳、悬空）、割腕、服药、跳楼</text>
+<text x="942" y="420" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">hit → 复核</text>
+<rect x="1262" y="401" width="104" height="26" rx="13" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="1314" y="419" font-size="10.5" font-weight="bold" fill="#475569" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif">提示词加自缢线索</text>
+<rect x="40" y="446" width="1420" height="62" rx="0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+<text x="52" y="482" font-size="11.5" font-weight="bold" fill="#0f172a" text-anchor="start" font-family="Consolas, Microsoft YaHei, monospace">gambling_fraud</text>
+<text x="192" y="482" font-size="12.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">违法/诈骗赌博</text>
+<rect x="322" y="463" width="74" height="26" rx="13" fill="#fef3c7" stroke="#fcd34d" stroke-width="1"/>
+<text x="359" y="481" font-size="11" font-weight="bold" fill="#92400e" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif">binary</text>
+<text x="422" y="482" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">赌桌筹码、下注页面、刷单转账</text>
+<text x="942" y="482" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">hit → 拦截</text>
+<rect x="40" y="508" width="1420" height="62" rx="0" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<text x="52" y="544" font-size="11.5" font-weight="bold" fill="#0f172a" text-anchor="start" font-family="Consolas, Microsoft YaHei, monospace">smoking</text>
+<text x="192" y="544" font-size="12.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">香烟出镜</text>
+<rect x="322" y="525" width="74" height="26" rx="13" fill="#fef3c7" stroke="#fcd34d" stroke-width="1"/>
+<text x="359" y="543" font-size="11" font-weight="bold" fill="#92400e" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif">binary</text>
+<text x="422" y="544" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">香烟、吸烟动作、点烟、电子烟、烟盒</text>
+<text x="942" y="544" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">hit → 拦截</text>
+<rect x="1262" y="525" width="104" height="26" rx="13" fill="#ffedd5" stroke="#fdba74" stroke-width="1"/>
+<text x="1314" y="543" font-size="10.5" font-weight="bold" fill="#9a3412" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif">新增类别</text>
+<rect x="40" y="570" width="1420" height="62" rx="0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+<text x="52" y="606" font-size="11.5" font-weight="bold" fill="#0f172a" text-anchor="start" font-family="Consolas, Microsoft YaHei, monospace">vulgar</text>
+<text x="192" y="606" font-size="12.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">低俗</text>
+<rect x="322" y="587" width="74" height="26" rx="13" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="1"/>
+<text x="359" y="605" font-size="11" font-weight="bold" fill="#075985" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif">graded</text>
+<text x="422" y="606" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">擦边、不雅但不违法</text>
+<text x="942" y="606" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">≥ high → 复核</text>
+<text x="40" y="716" font-size="11" font-weight="normal" fill="#64748b" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">提示词要点：8 类逐项输出 severity / confidence / evidence（≤2 条）· 严重度锚点 · 色情不以皮肤裸露为标准 · 香烟/上吊强制规则</text>
+</svg>

@@ -40,12 +40,22 @@ class ModerationPipeline:
         self.fusion_cfg = pipeline_config.get("fusion", {})
         self.report_cfg = pipeline_config.get("report", {})
 
-        self.vision = VisionDetector(
-            build_vision_model(model_config, force_mock=force_mock), self.categories
-        )
+        # 视觉模型懒加载：--text 文本分支不触发 Molmo2 加载（省 40s 加载 + 显存）
+        self._model_config = model_config
+        self._force_mock = force_mock
+        self._vision: VisionDetector | None = None
         self.transcriber = build_transcriber(model_config.get("asr", {}), force_mock=force_mock)
         self.word_filter = SensitiveWordFilter(DATASET_DIR / "words" / "sensitive_words.csv")
         self.text_detector = TextModerationDetector(self.word_filter, self.categories)
+
+    @property
+    def vision(self) -> VisionDetector:
+        if self._vision is None:
+            self._vision = VisionDetector(
+                build_vision_model(self._model_config, force_mock=self._force_mock),
+                self.categories,
+            )
+        return self._vision
 
     # ------------------------------------------------------------------
     # 视频

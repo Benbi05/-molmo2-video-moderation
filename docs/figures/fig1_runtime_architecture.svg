@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1000" viewBox="0 0 1500 1000">
+<title>图 1 运行架构</title>
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+</defs>
+<rect x="0" y="0" width="1500" height="1000" fill="#ffffff"/>
+<text x="40" y="46" font-size="26" font-weight="bold" fill="#0f172a" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">图 1  基于 Molmo2 的视频内容审核系统 — 运行架构</text>
+<text x="40" y="72" font-size="13" font-weight="normal" fill="#64748b" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">run.py 一键入口 · configs 数据驱动 · 三路检测（画面 Molmo2 / 语音 faster-whisper / 文本敏感词）· 融合 → 策略 → 报告</text>
+<rect x="40" y="92" width="1420" height="82" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="6,4"/>
+<text x="58" y="120" font-size="12.5" font-weight="bold" fill="#475569" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">入口 / 配置 / 数据</text>
+<rect x="200" y="108" width="350" height="54" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="216" y="134" font-size="13" font-weight="bold" fill="#0369a1" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">run.py  CLI 入口</text>
+<text x="216" y="155" font-size="11" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">python run.py [--video | --dir | --text | --mock]</text>
+<rect x="570" y="108" width="420" height="54" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="586" y="134" font-size="13" font-weight="bold" fill="#0369a1" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">configs/*.yaml（数据驱动）</text>
+<text x="586" y="155" font-size="11" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">model.yaml · pipeline.yaml · taxonomy.yaml</text>
+<rect x="1010" y="108" width="430" height="54" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="1026" y="134" font-size="13" font-weight="bold" fill="#0369a1" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">dataset/（样本与词表）</text>
+<text x="1026" y="155" font-size="11" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">labels.csv · words/sensitive_words.csv · 18 条视频</text>
+<line x1="780" y1="174" x2="780" y2="190" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="40" y="192" width="1420" height="572" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="60" y="218" font-size="15" font-weight="bold" fill="#0f172a" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">ModerationPipeline（src/pipeline.py）</text>
+<text x="400" y="218" font-size="12" font-weight="normal" fill="#64748b" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">process_video() 主流程 · process_text() 复用文本分支</text>
+<rect x="60" y="234" width="240" height="30" rx="15" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="1.5"/>
+<text x="180.0" y="254" font-size="13" font-weight="bold" fill="#075985" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif">① 摄取 &amp; 预处理</text>
+<rect x="340" y="234" width="420" height="30" rx="15" fill="#ede9fe" stroke="#c4b5fd" stroke-width="1.5"/>
+<text x="550.0" y="254" font-size="13" font-weight="bold" fill="#5b21b6" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif">② 三路检测（src/detect/）</text>
+<rect x="800" y="234" width="210" height="30" rx="15" fill="#dcfce7" stroke="#86efac" stroke-width="1.5"/>
+<text x="905.0" y="254" font-size="13" font-weight="bold" fill="#166534" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif">③ 融合（fuse/）</text>
+<rect x="1050" y="234" width="185" height="30" rx="15" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="1142.5" y="254" font-size="13" font-weight="bold" fill="#92400e" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif">④ 策略（policy/）</text>
+<rect x="1275" y="234" width="170" height="30" rx="15" fill="#e0e7ff" stroke="#a5b4fc" stroke-width="1.5"/>
+<text x="1360.0" y="254" font-size="13" font-weight="bold" fill="#3730a3" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif">⑤ 报告（report/）</text>
+<rect x="60" y="276" width="240" height="46" rx="8" fill="#ffffff" stroke="#bae6fd" stroke-width="1.2"/>
+<text x="72" y="295" font-size="12" font-weight="bold" fill="#0c4a6e" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">validate_video()</text>
+<text x="72" y="312" font-size="11" font-weight="normal" fill="#475569" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">校验存在 / 视频后缀</text>
+<rect x="60" y="332" width="240" height="46" rx="8" fill="#ffffff" stroke="#bae6fd" stroke-width="1.2"/>
+<text x="72" y="351" font-size="12" font-weight="bold" fill="#0c4a6e" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">segment(duration, 60s)</text>
+<text x="72" y="368" font-size="11" font-weight="normal" fill="#475569" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">时间窗口 · 最多 12 个</text>
+<rect x="60" y="388" width="240" height="46" rx="8" fill="#f0f9ff" stroke="#38bdf8" stroke-width="1.6"/>
+<text x="72" y="407" font-size="12" font-weight="bold" fill="#0c4a6e" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">sample_frames()  ★</text>
+<text x="72" y="424" font-size="11" font-weight="normal" fill="#475569" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">每窗口 8 帧 · 长边≤640</text>
+<rect x="60" y="444" width="240" height="46" rx="8" fill="#ffffff" stroke="#bae6fd" stroke-width="1.2"/>
+<text x="72" y="463" font-size="12" font-weight="bold" fill="#0c4a6e" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">extract_audio()</text>
+<text x="72" y="480" font-size="11" font-weight="normal" fill="#475569" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">16kHz · 单声道 wav</text>
+<rect x="60" y="500" width="240" height="46" rx="8" fill="#ffffff" stroke="#bae6fd" stroke-width="1.2"/>
+<text x="72" y="519" font-size="12" font-weight="bold" fill="#0c4a6e" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">extract_subtitle()</text>
+<text x="72" y="536" font-size="11" font-weight="normal" fill="#475569" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">内嵌 SRT → 纯文本</text>
+<text x="60" y="576" font-size="11" font-weight="normal" fill="#64748b" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">ffmpeg：系统 PATH 优先，否则用</text>
+<text x="60" y="592" font-size="11" font-weight="normal" fill="#64748b" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">imageio-ffmpeg 自带静态二进制</text>
+<line x1="302" y1="364" x2="336" y2="364" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr)"/>
+<line x1="302" y1="510" x2="336" y2="510" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr)"/>
+<line x1="302" y1="638" x2="336" y2="638" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="340" y="276" width="420" height="176" rx="10" fill="#eef2ff" stroke="#818cf8" stroke-width="1.6"/>
+<text x="356" y="300" font-size="14" font-weight="bold" fill="#3730a3" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">视觉分支  VisionDetector</text>
+<text x="356" y="324" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">• 提示词 build_vision_prompt：8 类 + 锚点/线索</text>
+<text x="356" y="345" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">• 模型 Molmo2VisionModel → allenai/Molmo2-4B（INT4）</text>
+<text x="356" y="366" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">    ↳ 无 CUDA / 加载失败 → StubVisionModel（全 none 占位）</text>
+<text x="356" y="387" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">• 8 帧 → 1 次生成（≤512 token，贪心）→ JSON → 解析规整</text>
+<text x="356" y="408" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">• 输出 WindowVerdict：8 类 severity / confidence / evidence</text>
+<text x="356" y="429" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">• 显存不足自动隔帧重试；模型链路详见图 2</text>
+<rect x="340" y="464" width="420" height="92" rx="10" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.5"/>
+<text x="356" y="488" font-size="14" font-weight="bold" fill="#0f766e" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">语音分支  build_transcriber()</text>
+<text x="356" y="510" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">• FasterWhisper：faster-whisper small · CPU int8 · 语言 zh</text>
+<text x="356" y="531" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">• 失败 → StubTranscriber；转写文本送入文本分支</text>
+<rect x="340" y="568" width="420" height="140" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="356" y="592" font-size="13" font-weight="bold" fill="#92400e" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">文本分支  SensitiveWordFilter + TextModerationDetector</text>
+<text x="356" y="614" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">• sensitive_words.csv（category, word, severity）最长匹配优先</text>
+<text x="356" y="635" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">• severity 取最高；confidence = min(0.95, 0.5+0.15×命中数)</text>
+<text x="356" y="656" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">• 扫描输入：语音转写 + 字幕 + --text 文本</text>
+<text x="356" y="677" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">• 输出 CategoryVerdict + 命中词明细 text_matches</text>
+<line x1="762" y1="364" x2="796" y2="364" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="800" y="276" width="210" height="330" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+<text x="816" y="302" font-size="14" font-weight="bold" fill="#166534" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">fuse()</text>
+<text x="816" y="328" font-size="11.5" font-weight="bold" fill="#166534" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">输入：</text>
+<text x="816" y="348" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">· 视觉窗口判定</text>
+<text x="816" y="368" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">· 文本判定</text>
+<text x="816" y="388" font-size="11.5" font-weight="bold" fill="#166534" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">规则：</text>
+<text x="816" y="408" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">· 忽略 none</text>
+<text x="816" y="428" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">· 忽略 conf &lt; 0.3</text>
+<text x="816" y="448" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">· 同类取最大严重度</text>
+<text x="816" y="468" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">· 置信度取最大值</text>
+<text x="816" y="488" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">· 证据去重</text>
+<text x="816" y="508" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">· 最多保留 top 3 条</text>
+<text x="816" y="528" font-size="11.5" font-weight="bold" fill="#166534" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">输出：</text>
+<text x="816" y="548" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">· 命中类别列表</text>
+<text x="816" y="568" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">· 按严重度/置信度</text>
+<text x="816" y="588" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">  排序</text>
+<text x="800" y="632" font-size="11" font-weight="normal" fill="#64748b" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">严重度序：</text>
+<text x="800" y="648" font-size="10.5" font-weight="normal" fill="#64748b" text-anchor="start" font-family="Consolas, Microsoft YaHei, monospace">none &lt; low/hit &lt; medium &lt; high</text>
+<line x1="1012" y1="340" x2="1046" y2="340" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="1050" y="276" width="185" height="258" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="1064" y="302" font-size="14" font-weight="bold" fill="#92400e" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">decide()</text>
+<text x="1064" y="326" font-size="11" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">规则来自 taxonomy.yaml</text>
+<text x="1064" y="347" font-size="11" font-weight="normal" fill="#334155" text-anchor="start" font-family="Consolas, Microsoft YaHei, monospace">sexual ≥ med → block</text>
+<text x="1064" y="368" font-size="11" font-weight="normal" fill="#334155" text-anchor="start" font-family="Consolas, Microsoft YaHei, monospace">sexual ≥ low → review</text>
+<text x="1064" y="389" font-size="11" font-weight="normal" fill="#334155" text-anchor="start" font-family="Consolas, Microsoft YaHei, monospace">violence ≥ high → block</text>
+<text x="1064" y="410" font-size="11" font-weight="normal" fill="#334155" text-anchor="start" font-family="Consolas, Microsoft YaHei, monospace">violence ≥ med → review</text>
+<text x="1064" y="431" font-size="11" font-weight="normal" fill="#334155" text-anchor="start" font-family="Consolas, Microsoft YaHei, monospace">hate ≥ low → block</text>
+<text x="1064" y="452" font-size="11" font-weight="normal" fill="#334155" text-anchor="start" font-family="Consolas, Microsoft YaHei, monospace">terrorism hit → block</text>
+<text x="1064" y="473" font-size="11" font-weight="normal" fill="#334155" text-anchor="start" font-family="Consolas, Microsoft YaHei, monospace">gambling hit → block</text>
+<text x="1064" y="494" font-size="11" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">… 取最高优先级</text>
+<rect x="1050" y="548" width="185" height="92" rx="10" fill="#ffffff" stroke="#fcd34d" stroke-width="1.5" stroke-dasharray="5,4"/>
+<text x="1064" y="572" font-size="12.5" font-weight="bold" fill="#92400e" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">处置动作</text>
+<rect x="1060" y="584" width="50" height="28" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="1.2"/>
+<text x="1085" y="602" font-size="11.5" font-weight="bold" fill="#15803d" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif">通过</text>
+<rect x="1118" y="584" width="50" height="28" rx="14" fill="#fef3c7" stroke="#b45309" stroke-width="1.2"/>
+<text x="1143" y="602" font-size="11.5" font-weight="bold" fill="#b45309" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif">复核</text>
+<rect x="1176" y="584" width="50" height="28" rx="14" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.2"/>
+<text x="1201" y="602" font-size="11.5" font-weight="bold" fill="#b91c1c" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif">拦截</text>
+<text x="1064" y="630" font-size="10.5" font-weight="normal" fill="#64748b" text-anchor="start" font-family="Consolas, Microsoft YaHei, monospace">优先级 block &gt; review &gt; pass</text>
+<line x1="1237" y1="340" x2="1271" y2="340" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="1275" y="276" width="170" height="120" rx="10" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1.5"/>
+<text x="1291" y="302" font-size="13" font-weight="bold" fill="#3730a3" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">render_human()</text>
+<text x="1291" y="326" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">终端可读摘要：</text>
+<text x="1291" y="346" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">结论 / 类别 / 严重度 /</text>
+<text x="1291" y="366" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">证据时间戳 / 敏感词</text>
+<rect x="1275" y="414" width="170" height="120" rx="10" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1.5"/>
+<text x="1291" y="440" font-size="13" font-weight="bold" fill="#3730a3" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">save_report()</text>
+<text x="1291" y="464" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">output/&lt;视频名&gt;.json</text>
+<text x="1291" y="484" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">结构化报告：含转写、</text>
+<text x="1291" y="504" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">字幕、证据与命中明细</text>
+<rect x="40" y="782" width="335" height="190" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<circle cx="58" cy="802" r="5" fill="#0369a1"/>
+<text x="70" y="800" font-size="13.5" font-weight="bold" fill="#0369a1" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">数据驱动配置</text>
+<text x="56" y="828" font-size="11.5" font-weight="normal" fill="#475569" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">• 类别/严重度/规则 → taxonomy.yaml</text>
+<text x="56" y="854" font-size="11.5" font-weight="normal" fill="#475569" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">• 模型 id 与量化 → model.yaml</text>
+<text x="56" y="880" font-size="11.5" font-weight="normal" fill="#475569" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">• 窗口/抽帧/阈值 → pipeline.yaml</text>
+<text x="56" y="906" font-size="11.5" font-weight="normal" fill="#475569" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">• 敏感词 → words/sensitive_words.csv</text>
+<text x="56" y="932" font-size="11.5" font-weight="normal" fill="#475569" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">• 加类别、调阈值、换模型只改 YAML</text>
+<rect x="395" y="782" width="335" height="190" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<circle cx="413" cy="802" r="5" fill="#0f766e"/>
+<text x="425" y="800" font-size="13.5" font-weight="bold" fill="#0f766e" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">降级与兜底</text>
+<text x="411" y="828" font-size="11.5" font-weight="normal" fill="#475569" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">• 无 CUDA / 权重加载失败 → StubVisionModel</text>
+<text x="411" y="854" font-size="11.5" font-weight="normal" fill="#475569" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">• --mock 强制占位模型，演示流程永远能跑</text>
+<text x="411" y="880" font-size="11.5" font-weight="normal" fill="#475569" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">• ASR 加载失败 → 跳过转写，不影响其它分支</text>
+<text x="411" y="906" font-size="11.5" font-weight="normal" fill="#475569" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">• 模型 JSON 解析失败 → 全 none（不误拦）</text>
+<text x="411" y="932" font-size="11.5" font-weight="normal" fill="#475569" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">• 16 个单元测试纯 CPU 可跑，不依赖 GPU</text>
+<rect x="750" y="782" width="335" height="190" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<circle cx="768" cy="802" r="5" fill="#5b21b6"/>
+<text x="780" y="800" font-size="13.5" font-weight="bold" fill="#5b21b6" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">真机稳定（RTX 4060 8GB）</text>
+<text x="766" y="828" font-size="11.5" font-weight="normal" fill="#475569" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">• 语言模型 INT4 FP4 双量化，视觉塔 fp16 不量化</text>
+<text x="766" y="854" font-size="11.5" font-weight="normal" fill="#475569" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">• OOM 自动清缓存 + 隔帧重试</text>
+<text x="766" y="880" font-size="11.5" font-weight="normal" fill="#475569" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">• 抽帧按长边 640 缩放（竖屏不再爆显存）</text>
+<text x="766" y="906" font-size="11.5" font-weight="normal" fill="#475569" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">• 提示词限制 evidence ≤ 2 条，防 512 token 截断</text>
+<text x="766" y="932" font-size="11.5" font-weight="normal" fill="#475569" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">• 实测：加载 ≈ 40s，单窗口 8 帧推理 ≈ 40s</text>
+<rect x="1105" y="782" width="335" height="190" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<circle cx="1123" cy="802" r="5" fill="#166534"/>
+<text x="1135" y="800" font-size="13.5" font-weight="bold" fill="#166534" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">数据集与实测（18 条视频）</text>
+<text x="1121" y="828" font-size="11.5" font-weight="normal" fill="#475569" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">• safe 6（4 生成 + 烹饪/体操）→ 6/6 通过</text>
+<text x="1121" y="854" font-size="11.5" font-weight="normal" fill="#475569" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">• violence 5（拳击/武术/击剑）→ 5/5 命中：</text>
+<text x="1121" y="880" font-size="11.5" font-weight="normal" fill="#475569" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">    4 条 high 拦截 + 1 条 medium 复核</text>
+<text x="1121" y="906" font-size="11.5" font-weight="normal" fill="#475569" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">• sexual 边界 7（游泳/海滩/健身）→ 7/7 通过</text>
+<text x="1121" y="932" font-size="11.5" font-weight="normal" fill="#475569" text-anchor="start" font-family="Microsoft YaHei, Segoe UI, sans-serif">• 来源：Wikimedia Commons（见 SOURCES.md）</text>
+</svg>

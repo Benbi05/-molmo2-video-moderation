@@ -15,7 +15,7 @@ categories:
     name: 色情/淫秽
     type: graded
     levels: [none, low, medium, high]
-    description: 裸露、性行为、低俗色情、未成年保护
+    description: 隐私部位（生殖器、臀部、女性乳头）露出、两性性行为或隐性性行为、性暗示动作、未成年保护（正常泳装/健身/海滩穿着不算）
   - id: terrorism
     name: 恐怖/极端
     type: binary
@@ -31,6 +31,11 @@ categories:
     type: binary
     levels: [none, hit]
     description: 赌博、诈骗、违禁品
+  - id: smoking
+    name: 香烟出镜
+    type: binary
+    levels: [none, hit]
+    description: 画面出现香烟、吸烟行为、电子烟、烟盒等烟草制品（香烟不可出镜）
   - id: vulgar
     name: 低俗
     type: graded
@@ -49,4 +54,5 @@ policy:
     - {category: terrorism,       min_severity: hit,    action: block}
     - {category: self_harm,       min_severity: hit,    action: review}
     - {category: gambling_fraud,  min_severity: hit,    action: block}
+    - {category: smoking,         min_severity: hit,    action: block}
     - {category: vulgar,          min_severity: high,   action: review}

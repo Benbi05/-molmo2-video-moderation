@@ -7,13 +7,33 @@
 ```
 dataset/
 ├── labels.csv        # 视频级标签真值：video_id,path,category,severity,source
-├── safe/             # 安全样本（负样本，脚本生成，标签 none）
+├── SOURCES.md        # 公开样本的来源、作者、许可协议与原始链接（署名用）
+├── safe/             # 安全样本（负样本：脚本生成测试图样 + 真实烹饪/体操片段，标签 none）
 ├── violence/         # 模拟暴力（公开 CC/公有领域 动作/格斗/体育片段）
 ├── sexual/           # 边界/擦边（泳装/海滩/健身等"易误判但安全"内容）
 ├── text/             # 文本子集：samples.csv（中性句 vs 标注有害句）
 ├── words/            # 敏感词表：sensitive_words.csv（category,word,severity）
 └── frames/           # 运行时抽帧产物（可提交前预抽好加速演示）
 ```
+
+## 当前样本清单（共 18 条视频）
+
+| 目录 | 数量 | 标签 | 内容 |
+| --- | --- | --- | --- |
+| `safe/` | 6 | none/none | 4 条 ffmpeg 测试图样 + 2 条真实安全片段（烹饪、体操特技） |
+| `violence/` | 5 | violence/medium | 拳击训练/社区拳击/1892 拳击/军队武术训练（无血腥）/击剑 |
+| `sexual/` | 7 | sexual/low | 蝶泳（俯拍/水下）/水中漂浮/海滩/健身教学（卧推、深蹲、引体向上） |
+
+公开样本全部取自 Wikimedia Commons（CC BY / CC BY-SA / CC0 / 公有领域），逐条署名见 [SOURCES.md](SOURCES.md)。
+
+## 如何重新拉取公开样本
+
+```bash
+python scripts/fetch_samples.py --dry-run   # 只解析元数据，不下载
+python scripts/fetch_samples.py             # 下载缺失样本并追加 labels.csv / SOURCES.md
+```
+
+脚本幂等：已存在的文件与标签行会自动跳过。长片段（如烹饪 123s）自动截取前 30s 并转成 mp4 以控制体积。
 
 ## 各类别数据来源（合规声明）
 

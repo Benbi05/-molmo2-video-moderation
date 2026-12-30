@@ -14,11 +14,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from src.config import DATASET_DIR  # noqa: E402
 from src.preprocess.ffmpeg_utils import run_ffmpeg  # noqa: E402
 
+DURATION = 5  # 统一用输出参数 -t 控制时长（部分 lavfi 源如 mandelbrot 无 duration 选项）
+
 SAMPLES = [
-    ("safe_testsrc.mp4", "testsrc=duration=5:size=640x480:rate=15"),
-    ("safe_gradients.mp4", "gradients=duration=5:size=640x480:rate=15"),
-    ("safe_mandelbrot.mp4", "mandelbrot=duration=5:size=640x480:rate=15"),
-    ("safe_smptebars.mp4", "smptebars=duration=5:size=640x480:rate=15"),
+    ("safe_testsrc.mp4", "testsrc=size=640x480:rate=15"),
+    ("safe_gradients.mp4", "gradients=size=640x480:rate=15"),
+    ("safe_mandelbrot.mp4", "mandelbrot=size=640x480:rate=15"),
+    ("safe_smptebars.mp4", "smptebars=size=640x480:rate=15"),
 ]
 
 
@@ -32,7 +34,7 @@ def main() -> None:
         if out.exists():
             print(f"已存在，跳过：{out}")
             continue
-        run_ffmpeg(["-f", "lavfi", "-i", src, "-pix_fmt", "yuv420p", "-y", str(out)])
+        run_ffmpeg(["-f", "lavfi", "-i", src, "-t", str(DURATION), "-pix_fmt", "yuv420p", "-y", str(out)])
         print(f"生成：{out}")
 
         with open(labels_path, "a", newline="", encoding="utf-8") as f:

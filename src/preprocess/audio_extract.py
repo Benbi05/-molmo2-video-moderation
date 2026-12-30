@@ -32,6 +32,6 @@ def has_audio(video_path: str | Path) -> bool:
     from .ffmpeg_utils import get_ffmpeg_exe
     p = subprocess.run(
         [get_ffmpeg_exe(), "-hide_banner", "-i", str(video_path)],
-        capture_output=True, text=True,
+        capture_output=True, text=True, encoding="utf-8", errors="replace",
     )
     return "Audio:" in p.stderr
