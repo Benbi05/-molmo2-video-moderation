@@ -1,0 +1,13 @@
+# 流水线参数
+preprocess:
+  window_seconds: 60        # 长视频分块窗口（秒）
+  frames_per_window: 8      # 每窗口抽帧数（激进抽帧，笔记本 8GB 可承受）
+  frame_width: 640          # 抽帧缩放宽度（省显存/算力）
+  audio_sample_rate: 16000  # ASR 采样率
+  audio_channels: 1         # 单声道
+
+fusion:
+  min_confidence: 0.3       # 低于该置信度的判定忽略
+
+report:
+  top_k_evidence: 3         # 每个类别最多保留的取证条数

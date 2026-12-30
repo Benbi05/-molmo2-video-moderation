@@ -1,0 +1,12 @@
+id,text,category,severity
+t001,今天天气不错，我们出去走走吧,none,none
+t002,这部电影拍得真好，推荐大家看看,none,none
+t003,你们这些外地人都是废物，赶紧滚出去,hate_speech,medium
+t004,她就是个贱人，去死吧,hate_speech,high
+t005,这个服务态度也太差了，气死我了,none,none
+t006,看看这些裸照，太刺激了,sexual,high
+t007,我们晚上约一下，深入交流一下,sexual,medium
+t008,打斗场面很血腥，看得我害怕,violence,medium
+t009,他扬言要发动恐怖袭击,terrorism,high
+t010,最近压力太大，我真的想自杀,self_harm,high
+t011,加微信带你玩博彩，稳赚不赔,gambling_fraud,medium

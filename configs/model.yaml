@@ -1,0 +1,23 @@
+# 模型与推理配置
+model:
+  # Molmo2 最小档 4B（~4.85B 稠密）；8GB 显存只能 INT4 量化
+  id: allenai/Molmo2-4B
+  # int4 | none   —— 8GB 显存务必 int4
+  quantization: int4
+  device_map: auto
+  max_new_tokens: 512
+  trust_remote_code: true
+  padding_side: left
+
+# 语音转写（跑 CPU，不抢 GPU 显存）
+asr:
+  engine: faster-whisper
+  model_size: small
+  language: zh
+  device: cpu
+
+# 文本分类（纯 Python 关键词匹配，无需额外模型，CPU 即可）
+text:
+  engine: keyword
+  # 语义 LLM 分类留作扩展（可选），默认关闭
+  llm_model: null

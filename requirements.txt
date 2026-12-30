@@ -1,0 +1,20 @@
+# 核心推理（懒加载，仅在真正调用 Molmo2 时才需要）
+torch>=2.1
+transformers>=4.57
+accelerate
+bitsandbytes
+
+# 视觉/图像处理
+pillow
+einops
+torchvision
+numpy
+
+# 语音转写（CPU 运行）
+faster-whisper
+
+# 视频抽帧（ffmpeg，imageio-ffmpeg 自带静态二进制，免装系统 ffmpeg）
+imageio-ffmpeg
+
+# 配置与工具
+PyYAML

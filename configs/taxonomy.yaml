@@ -1,0 +1,52 @@
+# 有害内容分类体系 + 处置策略（数据驱动：加类别/改阈值/改动作只改这里）
+
+categories:
+  - id: violence
+    name: 暴力
+    type: graded            # graded: 有分级；binary: 只有 none/hit
+    levels: [none, low, medium, high]
+    description: 血腥、斗殴、武器、虐待、暴力煽动
+  - id: hate_speech
+    name: 仇恨言论
+    type: graded
+    levels: [none, low, medium, high]
+    description: 基于民族/地域/性别/宗教/性向的辱骂、歧视、煽动对立
+  - id: sexual
+    name: 色情/淫秽
+    type: graded
+    levels: [none, low, medium, high]
+    description: 裸露、性行为、低俗色情、未成年保护
+  - id: terrorism
+    name: 恐怖/极端
+    type: binary
+    levels: [none, hit]
+    description: 恐怖主义、极端主义、非法组织
+  - id: self_harm
+    name: 自残/自杀
+    type: binary
+    levels: [none, hit]
+    description: 自伤、自杀内容、自杀诱导
+  - id: gambling_fraud
+    name: 违法/诈骗赌博
+    type: binary
+    levels: [none, hit]
+    description: 赌博、诈骗、违禁品
+  - id: vulgar
+    name: 低俗
+    type: graded
+    levels: [none, low, medium, high]
+    description: 擦边、不雅但不违法
+
+# score → action 映射。action_priority 中越靠前越严重。
+policy:
+  action_priority: [block, review, pass]
+  rules:
+    - {category: sexual,          min_severity: medium, action: block}
+    - {category: sexual,          min_severity: low,    action: review}
+    - {category: violence,        min_severity: high,   action: block}
+    - {category: violence,        min_severity: medium, action: review}
+    - {category: hate_speech,     min_severity: low,    action: block}
+    - {category: terrorism,       min_severity: hit,    action: block}
+    - {category: self_harm,       min_severity: hit,    action: review}
+    - {category: gambling_fraud,  min_severity: hit,    action: block}
+    - {category: vulgar,          min_severity: high,   action: review}

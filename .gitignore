@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+
+# 虚拟环境
+.venv/
+venv/
+env/
+
+# 运行产物
+output/
+*.log
+
+# 模型缓存 / 权重（体积大，不入库；运行时自动下载到 HF 缓存）
+.cache/
+models_cache/
+*.safetensors
+*.gguf
+
+# IDE / 系统
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
