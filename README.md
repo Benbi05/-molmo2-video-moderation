@@ -88,7 +88,7 @@ tests/                     # 单元测试（unittest，无需 GPU）
 
 切换模型只改 `configs/model.yaml` 的 `model.id` 与 `model.quantization`。
 
-> 真机依赖：`torch>=2.6` + `transformers>=4.57` + `bitsandbytes`（CUDA 版 torch）。视觉塔在 4bit 模式下通过 `llm_int8_skip_modules=["vision_backbone"]` 跳过量化——Molmo2 的 vision backbone 用 `patch_embedding.weight.dtype` 推断激活 dtype，量化后该权重为 uint8 会导致 LayerNorm 报错。Molmo2-4B 权重约 19.4GB，首次运行自动下载；国内网络可设 `HF_ENDPOINT=https://hf-mirror.com`，已缓存时设 `HF_HOME=<缓存目录>` + `HF_HUB_OFFLINE=1` 离线运行（D 盘实测：加载约 40s，单个 8 帧窗口推理约 40s）。
+> 真机依赖：`torch>=2.6` + `transformers>=4.57` + `bitsandbytes`（CUDA 版 torch）。视觉塔在 4bit 模式下通过 `llm_int8_skip_modules=["vision_backbone"]` 跳过量化——Molmo2 的 vision backbone 用 `patch_embedding.weight.dtype` 推断激活 dtype，量化后该权重为 uint8 会导致 LayerNorm 报错。Molmo2-4B 权重约 19.4GB，首次运行自动下载；国内网络可设 `HF_ENDPOINT=https://hf-mirror.com`，已缓存时设 `HF_HOME=<缓存目录>` + `HF_HUB_OFFLINE=1` 离线运行（D 盘实测：加载约 40s，单个 8 帧窗口推理约 40s）；也可直接在 `configs/model.yaml` 中配置 `model.cache_dir` 与 `model.offline`，`run.py` 启动时会自动设置对应的 HuggingFace 环境变量（缓存目录存在时生效），无需手工 export。
 
 ## 测试与评测
 

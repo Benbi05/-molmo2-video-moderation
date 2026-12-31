@@ -8,6 +8,11 @@ model:
   max_new_tokens: 512
   trust_remote_code: true
   padding_side: left
+  # 本地离线模型缓存（Molmo2-4B 与 faster-whisper-small 所在目录）：
+  # 目录存在时 run.py 自动设置 HF_HOME 并开启离线模式（HF_HUB_OFFLINE=1），
+  # 避免连接 huggingface.co 超时回退占位模型；目录不存在则按正常在线逻辑。
+  cache_dir: D:/zyh/hf_cache
+  offline: true
 
 # 语音转写（跑 CPU，不抢 GPU 显存）
 asr:

@@ -50,3 +50,21 @@ def get_category_name(category_id: str) -> str:
         if c["id"] == category_id:
             return c["name"]
     return category_id
+
+
+def apply_hf_env() -> None:
+    """按 configs/model.yaml 的 cache_dir / offline 自动配置 HuggingFace 环境变量。
+
+    必须在导入 huggingface_hub / transformers 之前调用（run.py 入口最早处）。
+    仅当 cache_dir 目录存在时生效：设置 HF_HOME 与 HF_HUB_OFFLINE=1，
+    让模型与 faster-whisper 直接读本地缓存，不再尝试连接 huggingface.co。
+    缓存目录不存在时保持默认行为（在线下载 / 默认缓存）。
+    """
+    import os
+
+    model_cfg = get_model_config().get("model", {})
+    cache_dir = model_cfg.get("cache_dir")
+    if cache_dir and Path(str(cache_dir)).exists():
+        os.environ.setdefault("HF_HOME", str(cache_dir))
+        if model_cfg.get("offline", True):
+            os.environ.setdefault("HF_HUB_OFFLINE", "1")

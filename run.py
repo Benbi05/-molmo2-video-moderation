@@ -1,12 +1,7 @@
 #!/usr/bin/env python3
 """基于 Molmo2 的视频内容审核系统 —— 统一入口。
 
-老师运行方式：
-    python run.py                     # 无参：依次审核 dataset/unclassified/ 全部视频并汇总成一份表格
-    python run.py --video <路径>       # 审核单个视频
-    python run.py --dir <目录>         # 批量审核目录下所有视频
-    python run.py --text "<句子>"      # 审核单条文本（测仇恨言论/色情文本分支）
-    python run.py --mock              # 强制占位模型（无 GPU / 无模型时演示流程）
+
 
 首次运行若检测到 CUDA 会自动下载 Molmo2-4B（INT4）并缓存；无 GPU 或下载失败会自动回退占位模型，
 保证流程永远能跑通、不崩。
@@ -30,10 +25,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from src.config import (  # noqa: E402
     DATASET_DIR,
+    apply_hf_env,
     get_model_config,
     get_pipeline_config,
     get_taxonomy,
 )
+
+# 在导入 transformers / huggingface_hub 之前应用本地模型缓存与离线模式配置
+apply_hf_env()
+
 from src.ingest.loader import list_videos  # noqa: E402
 from src.logging_setup import setup_logging  # noqa: E402
 from src.pipeline import ModerationPipeline  # noqa: E402
